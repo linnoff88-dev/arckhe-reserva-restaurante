@@ -1,0 +1,26 @@
+2026-10-19 13:48:15 início: rápido=0 passed · agente=codex · teto 20x30min · mem 8G
+2026-10-19 13:48:15 ciclo 1: começa
+2026-10-19 13:50:45 ciclo 1: agente saiu rc=0 em 150s
+2026-10-19 13:50:58 ciclo 1: rápido=7 passed (melhor antes: 0)
+2026-10-19 13:50:58 ciclo 1: checkpoint commitado
+2026-10-19 13:51:11 ciclo 2: começa
+2026-10-19 13:54:18 ciclo 2: agente saiu rc=0 em 187s
+2026-10-19 13:54:48 ciclo 2: rápido=38 passed (melhor antes: 7)
+2026-10-19 13:54:48 ciclo 2: checkpoint commitado
+2026-10-19 13:55:19 ciclo 3: começa
+2026-10-19 13:59:10 ciclo 3: agente saiu rc=0 em 231s
+2026-10-19 14:00:16 ciclo 3: rápido=68 passed (melhor antes: 38)
+2026-10-19 14:00:16 ciclo 3: checkpoint commitado
+2026-10-19 14:01:21 ciclo 4: começa
+2026-10-19 14:04:34 ciclo 4: agente saiu rc=0 em 193s
+2026-10-19 14:05:41 ciclo 4: rápido=74 passed (melhor antes: 68)
+2026-10-19 14:05:41 ciclo 4: checkpoint commitado
+2026-10-19 14:06:47 ciclo 5: começa
+2026-10-19 14:09:10 ciclo 5: agente saiu rc=0 em 143s
+2026-10-19 14:09:29 ciclo 5: rápido=89 passed (melhor antes: 74)
+2026-10-19 14:09:29 ciclo 5: checkpoint commitado
+2026-10-19 14:09:48 ciclo 6: começa
+2026-10-19 14:15:26 ciclo 6: agente saiu rc=0 em 338s
+2026-10-19 14:15:45 ciclo 6: rápido=93 passed (melhor antes: 89)
+2026-10-19 14:15:45 ciclo 6: checkpoint commitado
+2026-10-19 14:16:04 CONCLUÍDO no ciclo 6: teste final passou (93 passed)
