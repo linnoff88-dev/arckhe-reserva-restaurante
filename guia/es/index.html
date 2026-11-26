@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reserva Restaurante — sistema de reservas de mesa con WhatsApp y equipo en Telegram</title>
 <meta name="description" content="Sistema abierto de reserva de mesa para restaurantes, listo para correr (v0.7.0, 93 de 93 pruebas): chat web y WhatsApp con Evolution, equipo en Telegram, lista de espera, base propia de clientes y Docker para el VPS. Construido por un agente con contrato y pruebas congelados.">
-<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/reserva-restaurante/guia/">
-<link rel="alternate" hreflang="en" href="https://inematds.github.io/reserva-restaurante/guia/en/">
-<link rel="alternate" hreflang="es" href="https://inematds.github.io/reserva-restaurante/guia/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-/guia/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -39,8 +39,8 @@
   nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}
   nav .brand .emoji{font-size:1.25rem}
   nav .sep{color:var(--mut);opacity:.45}
-  nav .inema{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
-  nav .inema:hover{filter:brightness(1.15)}
+  nav .ARCKHÉ{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
+  nav .ARCKHÉ:hover{filter:brightness(1.15)}
   nav .pro{color:var(--pro);font-weight:600;font-size:.88rem;font-family:Sora}
   nav .pro:hover{filter:brightness(1.15)}
   nav .clubpro{display:inline-flex;align-items:center;gap:6px}
@@ -105,9 +105,9 @@
   <a class="brand" href="#top"><span class="emoji">🍽️</span> Reserva Restaurante</a>
   <span class="sep">|</span>
   <span class="clubpro">
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a class="ARCKHÉ" href="https://ARCKHÉ AI" target="_blank" rel="noopener">ARCKHÉ AI</a>
     <span class="sep">-</span>
-    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+    <a class="pro" href="https://ARCKHÉ.pro" target="_blank" rel="noopener">PRO</a>
   </span>
   <div class="links">
     <a class="sec" href="#oque">Qué es</a>
@@ -117,7 +117,7 @@
     <a class="sec" href="#roadmap">Roadmap</a>
     <span class="lang"><a href="../">PT</a><a href="../en/">EN</a><a class="on" href="./">ES</a></span>
     <button class="tgl" id="themeToggle" aria-label="Cambiar tema" title="Cambiar tema">🌙</button>
-    <a class="btn" href="https://github.com/inematds/reserva-restaurante" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://github.com/linnoff88-dev/reserva-restaurante" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></nav>
 
@@ -130,7 +130,7 @@
       <p class="lead">Reserva de mesa para un restaurante, lista para correr en tu propio entorno: chat web y WhatsApp, equipo en Telegram, lista de espera y base propia de clientes. <strong>Versión 0.7.0 implementada: 93 de 93 pruebas pasan, LIMITES OK y la verificación independiente aprobada (docker build + healthcheck). Solo falta lo tuyo: credenciales, VPS y datos reales.</strong></p>
       <div class="cta">
         <a class="btn" href="#guia">Empezar la guía</a>
-        <a class="btn ghost" href="https://github.com/inematds/reserva-restaurante" target="_blank" rel="noopener">Ver en GitHub</a>
+        <a class="btn ghost" href="https://github.com/linnoff88-dev/reserva-restaurante" target="_blank" rel="noopener">Ver en GitHub</a>
       </div>
     </div>
     <figure><img src="../assets/banner-es.jpg" alt="Banner de Reserva Restaurante: reserva de mesa, WhatsApp y equipo en Telegram"></figure>
@@ -148,12 +148,12 @@
 <section id="oque"><div class="wrap">
   <span class="chip">Qué es</span>
   <h2>Un sistema listo, construido por un agente y probado por 93 pruebas</h2>
-  <p class="sub">Aquí está la aplicación funcionando y también el camino que la produjo: el contrato de lo que debe hacer, la batería de pruebas que lo demuestra y las salvaguardas que impidieron que el agente hiciera trampa. La construyeron Claude Code y Codex, con la suscripción, con el método de ejecución larga. El proyecto hermano <a href="https://inematds.github.io/atende-clinica/guia/es/" target="_blank" rel="noopener">Atende Clínica</a> se hizo exactamente así y también cerró 93 de 93 pruebas.</p>
+  <p class="sub">Aquí está la aplicación funcionando y también el camino que la produjo: el contrato de lo que debe hacer, la batería de pruebas que lo demuestra y las salvaguardas que impidieron que el agente hiciera trampa. La construyeron Claude Code y Codex, con la suscripción, con el método de ejecución larga. El proyecto hermano <a href="https://linnoff88-dev.github.io/arckhe-/guia/es/" target="_blank" rel="noopener">Atende Clínica</a> se hizo exactamente así y también cerró 93 de 93 pruebas.</p>
   <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/banner-grade-es.jpg" alt="Reserva de mesa, asignación automática, confirmación, lista de espera, WhatsApp Evolution, equipo en Telegram, LGPD y Raio-X" loading="lazy" style="width:100%;display:block"></figure>
   <div class="grid g3">
     <div class="card"><h3>🍽️ El sistema</h3><p>Salones y mesas con capacidad, turnos por día de la semana, asignación de la mesa más pequeña que sirve, confirmación "1 confirma / 2 cancela", no-show, lista de espera y grupos grandes con aprobación del equipo. Python 3 solo con biblioteca estándar y SQLite, un restaurante por instalación, con Docker para el VPS.</p></div>
     <div class="card"><h3>📦 El kit</h3><p>El código (<code>./reserva</code>, <code>src/</code>, <code>web/</code>, <code>Dockerfile</code>), la especificación de 20 secciones, las 93 pruebas de caja negra, las decisiones aplicadas, el mapa hacia Raio-X, los prompts para <code>/goal</code> y para el bucle headless, y las salvaguardas que congelaron el contrato. Un validador adversarial revisó el plan y corrigió 13 problemas antes de la construcción.</p></div>
-    <div class="card"><h3>📈 Las reglas del Raio-X de Margem</h3><p>El contacto del cliente se queda con el restaurante, no con el marketplace: el origen no acepta iFood ni Rappi, y las campañas solo llegan a quien dio su consentimiento (LGPD, la ley de privacidad de Brasil). Estas reglas son de Brasil: los términos de marketplaces como iFood y la LGPD vienen incorporados. El sistema devuelve <code>clientes_novos_mes</code> y <code>retorno_atual_pct</code> al panel del <a href="https://inematds.github.io/raio-x-margem/guia/es/" target="_blank" rel="noopener">Raio-X de Margem</a>.</p></div>
+    <div class="card"><h3>📈 Las reglas del Raio-X de Margem</h3><p>El contacto del cliente se queda con el restaurante, no con el marketplace: el origen no acepta iFood ni Rappi, y las campañas solo llegan a quien dio su consentimiento (LGPD, la ley de privacidad de Brasil). Estas reglas son de Brasil: los términos de marketplaces como iFood y la LGPD vienen incorporados. El sistema devuelve <code>clientes_novos_mes</code> y <code>retorno_atual_pct</code> al panel del <a href="https://linnoff88-dev.github.io/arckhe-/guia/es/" target="_blank" rel="noopener">Raio-X de Margem</a>.</p></div>
   </div>
 </div></section>
 
@@ -186,7 +186,7 @@
 <span class="k">python3</span> -m pip install pytest</pre></div>
     <div class="card"><h3>Docker, Evolution y Telegram</h3><p>Docker levanta el sistema en el VPS con <code>docker compose</code>. Una instancia de Evolution y un bot de Telegram solo si quieres los canales; las credenciales quedan en el <code>.env</code>.</p><pre><span class="c"># comprobar</span>
 <span class="k">docker</span> --version</pre></div>
-    <div class="card"><h3>Claude Code o Codex (opcional)</h3><p>Solo para rehacer o adaptar con el método, por suscripción, sin API de pago. Para el bucle headless, clona <a href="https://github.com/inematds/execucao-longa" target="_blank" rel="noopener">execucao-longa</a> en <code>~/projetos</code>.</p><pre><span class="c"># comprobar</span>
+    <div class="card"><h3>Claude Code o Codex (opcional)</h3><p>Solo para rehacer o adaptar con el método, por suscripción, sin API de pago. Para el bucle headless, clona <a href="https://github.com/linnoff88-dev/execucao-longa" target="_blank" rel="noopener">execucao-longa</a> en <code>~/projetos</code>.</p><pre><span class="c"># comprobar</span>
 <span class="k">codex</span> --version   <span class="c"># o: claude --version</span></pre></div>
   </div>
 </div></section>
@@ -199,7 +199,7 @@
   <div class="step"><div class="b">1</div><div>
     <h3>Clona y comprueba las pruebas</h3>
     <p>El repositorio trae el sistema listo y las 93 pruebas de caja negra. En tu máquina la suite entera debe pasar.</p>
-<pre><span class="k">git clone</span> <span class="s">https://github.com/inematds/reserva-restaurante</span> && <span class="k">cd</span> reserva-restaurante
+<pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/reserva-restaurante</span> && <span class="k">cd</span> reserva-restaurante
 <span class="k">python3</span> -m pytest -q --collect-only | tail -1   <span class="c"># 93 tests collected</span>
 <span class="k">python3</span> -m pytest -q | tail -1                  <span class="c"># 93 passed</span></pre>
   </div></div>
@@ -276,7 +276,7 @@ test_lgpd_raiox.py             3</pre></div>
 <section id="roadmap"><div class="wrap">
   <span class="chip">Roadmap</span>
   <h2>Dónde está y hacia dónde va</h2>
-  <p class="sub">Plan e implementación están listos. El sistema se construyó con el método <a href="https://inematds.github.io/execucao-longa/guia/" target="_blank" rel="noopener">execucao-longa</a> y pasó la verificación independiente, igual que <a href="https://inematds.github.io/atende-clinica/guia/es/" target="_blank" rel="noopener">Atende Clínica</a>, que también cerró 93 de 93. El próximo paso es tuyo: el piloto en un restaurante real.</p>
+  <p class="sub">Plan e implementación están listos. El sistema se construyó con el método <a href="https://linnoff88-dev.github.io/arckhe-/guia/" target="_blank" rel="noopener">execucao-longa</a> y pasó la verificación independiente, igual que <a href="https://linnoff88-dev.github.io/arckhe-/guia/es/" target="_blank" rel="noopener">Atende Clínica</a>, que también cerró 93 de 93. El próximo paso es tuyo: el piloto en un restaurante real.</p>
   <div class="phase"><div class="tag">Plan ✅</div><div class="d"><strong>Especificación, pruebas y salvaguardas validadas</strong><span>Contrato de 20 secciones, 93 pruebas de aceptación, decisiones propuestas, mapa hacia Raio-X y validación adversarial concluida el 05/10/2026.</span></div></div>
   <div class="phase"><div class="tag">Construcción ✅</div><div class="d"><strong>v0.7.0 construida y verificada</strong><span>Agente en ejecución larga hasta <code>93 passed</code> y <code>LIMITES OK</code>; verificación independiente aprobada (restaurante nunca visto, <code>docker build</code> y healthcheck del contenedor); chat y página del equipo validados en el navegador local.</span></div></div>
   <div class="phase"><div class="tag">Piloto</div><div class="d"><strong>En un restaurante real, contigo</strong><span>Configurar salones, mesas, turnos y preguntas frecuentes verdaderos, conectar Evolution y Telegram con tus credenciales, publicar en tu VPS y seguir clientes nuevos y retorno en el Panel de Recuperación de Raio-X. Ningún despliegue ni servicio real se ejecutó durante la construcción.</span></div></div>
@@ -286,8 +286,8 @@ test_lgpd_raiox.py             3</pre></div>
   <div class="wrap">
     <div class="pill">Python 3 · biblioteca estándar</div><div class="pill">SQLite</div><div class="pill">Docker</div><div class="pill">Evolution API</div><div class="pill">Telegram</div>
     <p style="margin-top:18px">Reserva Restaurante · sistema abierto · v0.7.0 ·
-      <a href="https://github.com/inematds/reserva-restaurante">inematds/reserva-restaurante</a> ·
-      <a href="https://inema.club">INEMA.CLUB</a></p>
+      <a href="https://github.com/linnoff88-dev/reserva-restaurante">linnoff88-dev/reserva-restaurante</a> ·
+      <a href="https://ARCKHÉ AI">ARCKHÉ AI</a></p>
   </div>
 </footer>
 

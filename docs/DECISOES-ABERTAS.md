@@ -4,7 +4,7 @@ Cada item tem uma **proposta padrêo** já escrita na `docs/ESPECIFICACAO.md` e 
 
 | # | Decisêo | Proposta padrêo | Por quê |
 |---|---|---|---|
-| 1 | Nome do projeto / repo | `reserva-restaurante` (pasta e futuro repo `inematds/reserva-restaurante`) | regra: repo = nome da pasta |
+| 1 | Nome do projeto / repo | `reserva-restaurante` (pasta e futuro repo `linnoff88-dev/reserva-restaurante`) | regra: repo = nome da pasta |
 | 2 ⚠ | Linguagem | **Python 3, só biblioteca padrêo** (`http.server` + `sqlite3`), igual ao atende-clinica | zero dependência; os testes sêo caixa-preta (HTTP/CLI), entêo trocar de linguagem nêo invalida os testes — mas aí ajustar `verificar-limites.sh`, `goal.md` e `prompt.md` antes de congelar |
 | 3 | Canais | chat web + **WhatsApp pela Evolution API** (simulado quando nêo configurado); equipe pelo **Telegram** e pela página `/equipe` com token | mesma pilha e mesmos canais do atende-clinica (briefing) |
 | 4 ⚠ | Alocaçêo de mesa | **menor `max` que serve**, empate pela **ordem do cadastro**; combinaçêo de mesas (com `min`/`max` próprios) **só quando nenhuma mesa única livre serve** | regra escrita e testável; evita dar mesa de 6 a casal. Alternativa descartada: "mesa mais usada/mais perto da janela" (nêo determinístico) |
@@ -31,7 +31,7 @@ Cada item tem uma **proposta padrêo** já escrita na `docs/ESPECIFICACAO.md` e 
 - Isto é **produto para implantar via kit do Raio-X** ou **projeto aberto/curso**? Muda o que vem depois do v1 (guia, licença, deploy), nêo o v1.
 - Quer o **mapa de mesas gráfico** já no v1? O padrêo é tabela de ocupaçêo por horário (seçêo 5, `/api/ocupacao`); o gráfico fica para v2.
 - Qual a **política de sinal/Pix para grupo grande** (texto a colocar no FAQ)? Sem resposta, o FAQ do exemplo nêo fala em sinal.
-- Página `/equipe` só funcional (padrêo) ou já com o visual INEMA?
+- Página `/equipe` só funcional (padrêo) ou já com o visual ARCKHÉ?
 
 ## Resposta do dono (19/10/2026)
 

@@ -2,11 +2,11 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[![Reserva Restaurante](guia/assets/banner.jpg)](https://inematds.github.io/reserva-restaurante/guia/)
+[![Reserva Restaurante](guia/assets/banner.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/)
 
 ## 📖 User guide
 
-Full guide (landing page + step by step): **https://inematds.github.io/reserva-restaurante/guia/**
+Full guide (landing page + step by step): **https://linnoff88-dev.github.io/arckhe-/guia/**
 
 🎬 Video: https://www.youtube.com/watch?v=Gx2LZlqWa6M
 
@@ -57,7 +57,7 @@ Reads `loop.env` (fast test, final test, protected files, 20 cycles × 30 min, 8
 
 ### 2b. `/goal` in Claude Code
 
-Open a **new** Claude Code session in the project folder and follow `longrun/2026-10-05-reservas-v1/prompt-goal-claude.md`: paste the `/goal` condition (the output must show `93 passed` and `LIMITES OK`) and, as the first message, the block from `prompt-goal-codex.md` starting at `RESULTADO:`. Local commits at each checkpoint, author `inematds`.
+Open a **new** Claude Code session in the project folder and follow `longrun/2026-10-05-reservas-v1/prompt-goal-claude.md`: paste the `/goal` condition (the output must show `93 passed` and `LIMITES OK`) and, as the first message, the block from `prompt-goal-codex.md` starting at `RESULTADO:`. Local commits at each checkpoint, author `linnoff88-dev`.
 
 ### 2c. `/goal` in the Codex TUI
 
