@@ -1,1 +1,1 @@
-"""Sistema de reservas, implementado apenas com a biblioteca padrão."""
+"""Sistema de reservas, implementado apenas com a biblioteca padrêo."""

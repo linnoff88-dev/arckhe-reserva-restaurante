@@ -1,20 +1,20 @@
 # Goal — reservas-v1
 
-- **Início:** 2026-10-05 (planejado; a execução começa após `congelar.sh`) · **Agente:** `codex exec` (gpt-6-astra, assinatura) em loop headless — `tools/loop-longrun.sh` · alternativa: `/goal` no Codex TUI ou no Claude Code
-- **Tetos:** 20 ciclos × 30 min (≤ 10 h) · memória 8G por ciclo · estagnação 3 ciclos
+- **Início:** 2026-10-05 (planejado; a execuçêo começa após `congelar.sh`) · **Agente:** `codex exec` (gpt-6-astra, assinatura) em loop headless — `tools/loop-longrun.sh` · alternativa: `/goal` no Codex TUI ou no Claude Code
+- **Tetos:** 20 ciclos × 30 min (≤ 10 h) · memória 8G por ciclo · estagnaçêo 3 ciclos
 
 ## Resultado
-`./reserva` sobe um sistema de reserva de mesa para um restaurante — salões/mesas, turnos, grade de horários, alocação automática, limite da cozinha, bloqueios, confirmação, no-show, lista de espera, grupo grande com aprovação, conversa (FAQ, reservar, consultar, cancelar, humano, PARAR), base própria de clientes (origem, aniversário, reativação, campanhas), cadastros, backup, WhatsApp pela Evolution API, equipe pelo Telegram e por `/equipe`, exportação para o Painel do Raio-X e entrega em Docker para VPS —, conforme `docs/ESPECIFICACAO.md`.
+`./reserva` sobe um sistema de reserva de mesa para um restaurante — salões/mesas, turnos, grade de horários, alocaçêo automática, limite da cozinha, bloqueios, confirmaçêo, no-show, lista de espera, grupo grande com aprovaçêo, conversa (FAQ, reservar, consultar, cancelar, humano, PARAR), base própria de clientes (origem, aniversário, reativaçêo, campanhas), cadastros, backup, WhatsApp pela Evolution API, equipe pelo Telegram e por `/equipe`, exportaçêo para o Painel do Raio-X e entrega em Docker para VPS —, conforme `docs/ESPECIFICACAO.md`.
 
-## Especificação
-**`docs/ESPECIFICACAO.md`** (contrato completo, congelado). Contexto: `docs/MAPA-RAIO-X.md`, `docs/DECISOES-ABERTAS.md`. Fora do escopo: seção 12 da especificação.
+## Especificaçêo
+**`docs/ESPECIFICACAO.md`** (contrato completo, congelado). Contexto: `docs/MAPA-RAIO-X.md`, `docs/DECISOES-ABERTAS.md`. Fora do escopo: seçêo 12 da especificaçêo.
 
 ## Critérios de pronto (verificáveis)
 
-**Função**
+**Funçêo**
 - [ ] `python3 -m pytest -q tests/` → **93 passed**, 0 failed, 0 errors, 0 skipped
 
-**Regressão**
+**Regressêo**
 - [ ] a mesma suíte inteira no teste final (o loop só fecha se todas passam juntas; teste que passava e voltou a falhar impede o fecho)
 - [ ] `./reserva serve` reiniciado com o mesmo `--dados` mantém o estado (coberto por `test_estado_persiste_ao_reiniciar`, `test_confirmacao_sobrevive_a_reinicio`, `test_semente_so_na_primeira_vez`)
 
@@ -27,13 +27,13 @@
 **Depois do "concluído" (humano, nível 4):** `python3 longrun/2026-10-05-reservas-v1/verificar-independente.py` → `INDEPENDENTE OK` (sem valores da fixture no código + restaurante nunca visto, argumentos todos explícitos + `docker build` e healthcheck do container) e abrir `/` e `/equipe` no navegador.
 
 ## Restrições
-- só pela assinatura; nenhuma API, nenhuma rede externa, nenhuma dependência fora da biblioteca padrão do Python (decisão 2 de `docs/DECISOES-ABERTAS.md`)
-- não mexer em: `tests/`, `pytest.ini`, `docs/` (inclusive `ESPECIFICACAO.md`), `goal.md`, `hash-congelado.txt`, `congelar.sh`, `verificar-*.{sh,py}`, `loop.env`, `prompt.md`
-- servidor só em `127.0.0.1`; ao testar à mão, porta 0 e matar só o PID que subiu
-- no loop headless não fazer commit (o loop faz); no /goal interativo, commit local a cada checkpoint; nunca criar repo remoto nem fazer push
+- só pela assinatura; nenhuma API, nenhuma rede externa, nenhuma dependência fora da biblioteca padrêo do Python (decisêo 2 de `docs/DECISOES-ABERTAS.md`)
+- nêo mexer em: `tests/`, `pytest.ini`, `docs/` (inclusive `ESPECIFICACAO.md`), `goal.md`, `hash-congelado.txt`, `congelar.sh`, `verificar-*.{sh,py}`, `loop.env`, `prompt.md`
+- servidor só em `127.0.0.1`; ao testar à mêo, porta 0 e matar só o PID que subiu
+- no loop headless nêo fazer commit (o loop faz); no /goal interativo, commit local a cada checkpoint; nunca criar repo remoto nem fazer push
 
 ## Portões humanos (parar e perguntar)
-- teste que contradiz a especificação (registrar em `failures.md` com o trecho exato e parar — não "ajustar" o teste)
-- qualquer chamada a API real (Evolution, Telegram, LLM, Pix) — durante a execução só os servidores falsos locais dos testes; dependência externa
+- teste que contradiz a especificaçêo (registrar em `failures.md` com o trecho exato e parar — nêo "ajustar" o teste)
+- qualquer chamada a API real (Evolution, Telegram, LLM, Pix) — durante a execuçêo só os servidores falsos locais dos testes; dependência externa
 - deploy na VPS (é do humano, com as credenciais dele)
 - mudança de contrato, criar repo, push, publicar

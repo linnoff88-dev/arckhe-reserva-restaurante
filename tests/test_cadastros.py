@@ -12,7 +12,7 @@ def test_mesa_nova_validacoes_e_menor_max_vence(api):
     m6 = next(m for m in api.get("/api/mesas")[1]["mesas"] if m["id"] == "m6")
     assert m6["ativa"] is True and m6["salao"] == "interno"
     assert api.post("/api/mesas", {"id": "m6", "salao": "interno", "min": 1, "max": 2})[0] == 409
-    assert api.post("/api/mesas", {"id": "m7", "salao": "xyz", "min": 1, "max": 2})[0] == 404   # salão inexistente (regra geral, seção 5)
+    assert api.post("/api/mesas", {"id": "m7", "salao": "xyz", "min": 1, "max": 2})[0] == 404   # salêo inexistente (regra geral, seçêo 5)
     assert api.post("/api/mesas", {"id": "m7", "salao": "interno", "min": 0, "max": 2})[0] == 422
     assert api.post("/api/mesas", {"id": "m7", "salao": "interno", "min": 3, "max": 2})[0] == 422
     assert api.put("/api/mesas/naoexiste", {"max": 4})[0] == 404
@@ -28,7 +28,7 @@ def test_desativar_mesa(api):
     st, r = api.delete("/api/mesas/m5")
     assert st == 200 and r["ativa"] is False
     st, r = api.reserva(cid, f"{D}T19:00", 5)
-    assert (st, r["erro"]) == (409, "sem_mesa")                          # combinação tem min 7
+    assert (st, r["erro"]) == (409, "sem_mesa")                          # combinaçêo tem min 7
     assert api.reserva(cid, f"{D}T19:00", 7)[1]["mesas"] == ["m3", "m4"]
     assert api.reserva(cid, f"{D}T12:00", 2, mesa="m5")[0] == 422
     assert [x["id"] for x in api.reservas(D) if x["status"] == "reservada"] and api.por_id(D, a["id"])["mesas"] == ["m5"]
@@ -48,7 +48,7 @@ def test_turno_novo_e_validacoes(api):
     assert api.post("/api/turnos", {"id": "t2", "nome": "X", "dias": ["seg"], "inicio": "17:00", "fim": "17:00"})[0] == 422
     assert api.post("/api/turnos", {"id": "t3", "nome": "X", "dias": ["ter"], "inicio": "14:00", "fim": "16:00"})[0] == 422  # sobrepõe almoço
     st, r = api.post("/api/turnos", {"id": "tarde", "nome": "Tarde", "dias": ["ter"], "inicio": "15:00", "fim": "17:00"})
-    assert st == 201                                                         # encosta, não sobrepõe
+    assert st == 201                                                         # encosta, nêo sobrepõe
     h = api.horarios("2026-10-13", 2)                                        # terça 13/10
     assert "2026-10-13T15:00" in h and "2026-10-13T15:30" in h and "2026-10-13T16:00" not in h
 

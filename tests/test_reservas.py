@@ -1,4 +1,4 @@
-"""Seções 3 e 5: reserva, alocação, limite da cozinha, conflito, cancelar, remarcar, chegada, listagem, ocupação.
+"""Seções 3 e 5: reserva, alocaçêo, limite da cozinha, conflito, cancelar, remarcar, chegada, listagem, ocupaçêo.
 
 Agora = ter 06/10/2026 10:00. Mesas: m1 m2 (1–2) m3 m4 (3–4) m5 (5–6) interno; v1 v2 (1–4) varanda; m3+m4 (7–8).
 """
@@ -35,9 +35,9 @@ def test_combinacao_so_quando_nenhuma_mesa_unica_serve(api):
     assert api.reserva(cid, f"{D}T12:00", 3)[1]["mesas"] == ["v1"]       # m3/m4 ocupadas
     assert api.reserva(cid, f"{D}T19:00", 7)[0] == 201                   # 19:00–22:00
     st, r = api.reserva(cid, f"{D}T19:30", 7)
-    assert (st, r["erro"]) == (409, "sem_mesa")                          # combinação ocupada
+    assert (st, r["erro"]) == (409, "sem_mesa")                          # combinaçêo ocupada
     assert api.reserva(cid, f"{D}T19:00", 5)[1]["mesas"] == ["m5"]
-    st, r = api.reserva(cid, f"{D}T19:00", 6)                            # m5 ocupada; combinação tem min 7
+    st, r = api.reserva(cid, f"{D}T19:00", 6)                            # m5 ocupada; combinaçêo tem min 7
     assert (st, r["erro"]) == (409, "sem_mesa")
 
 
@@ -74,12 +74,12 @@ def test_invalidos_422(api):
     cid = api.cliente()
     for inicio, pessoas in [
         (f"{D}T12:15", 2),          # fora da grade
-        (f"{D}T14:00", 2),          # 14:00 + 90 > 15:00, não cabe no turno
+        (f"{D}T14:00", 2),          # 14:00 + 90 > 15:00, nêo cabe no turno
         (f"{D}T16:00", 2),          # fora de turno
         (f"{D}T12:30", 7),          # 12:30 + 180 > 15:00
         ("2026-10-15T12:00", 2),    # feriado
         ("2026-10-12T12:00", 2),    # segunda, sem turno
-        ("2026-10-11T19:00", 2),    # domingo não tem jantar
+        ("2026-10-11T19:00", 2),    # domingo nêo tem jantar
         ("2026-11-06T12:00", 2),    # fora da janela (06/10 + 30 = 05/11)
         ("2026-10-05T12:00", 2),    # passado
         (f"{D}T12:00", 0),          # pessoas < 1

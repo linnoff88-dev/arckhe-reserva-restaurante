@@ -1,4 +1,4 @@
-"""Seção 9: grupo grande (aprovar/recusar), base própria (origem, aniversário, reativação), campanhas, cadastro de clientes."""
+"""Seçêo 9: grupo grande (aprovar/recusar), base própria (origem, aniversário, reativaçêo), campanhas, cadastro de clientes."""
 from conftest import Servidor, norm
 
 T1, T2, T3 = "41999990001", "41999990002", "41999990003"
@@ -81,7 +81,7 @@ def test_reativacao_apos_60_dias_uma_por_visita(dados):
     [m] = api.saida("reativacao")
     assert m["telefone"] == "+5541999990001" and "Cantina Teste" in m["texto"]
     assert rodar(api, "2026-12-07T10:00") == 0
-    assert rodar(api, "2027-03-01T10:00") == 0                 # não repete sem nova visita
+    assert rodar(api, "2027-03-01T10:00") == 0                 # nêo repete sem nova visita
     s.parar()
     s2 = Servidor(dados, agora="2026-12-01T10:00")             # terça
     try:

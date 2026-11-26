@@ -1,4 +1,4 @@
-"""Bloqueios, anonimização e indicadores locais do restaurante."""
+"""Bloqueios, anonimizaçêo e indicadores locais do restaurante."""
 import calendar
 from datetime import datetime, timedelta
 import re

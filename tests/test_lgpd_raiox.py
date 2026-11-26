@@ -1,4 +1,4 @@
-"""Seções 10 e 11: direitos do titular (LGPD) e exportação para o Painel de Recuperação do Raio-X (pacote restaurante)."""
+"""Seções 10 e 11: direitos do titular (LGPD) e exportaçêo para o Painel de Recuperaçêo do Raio-X (pacote restaurante)."""
 import json
 import subprocess
 
@@ -62,10 +62,10 @@ def montar_mes(dados):
 
     marca(p1, "2026-10-07T12:00", 2, True)      # m1, 90 min; novo
     marca(p1, "2026-10-20T12:00", 2, True)      # m1, 90 min; volta em 13 dias
-    marca(p2, "2026-10-07T12:00", 4, True)      # m3, 120 min; novo, não volta
-    marca(p3, "2026-10-07T12:00", 2, False)     # m2, 90 min; no-show (ativa, não é cliente novo)
+    marca(p2, "2026-10-07T12:00", 4, True)      # m3, 120 min; novo, nêo volta
+    marca(p3, "2026-10-07T12:00", 2, False)     # m2, 90 min; no-show (ativa, nêo é cliente novo)
     marca(p4, "2026-10-08T19:00", 7)            # m3+m4, 2 × 180 min; reservada (ativa)
-    c = marca(p5, "2026-10-08T12:00", 2)        # cancelada: não conta
+    c = marca(p5, "2026-10-08T12:00", 2)        # cancelada: nêo conta
     api.post(f"/api/reservas/{c['id']}/cancelar")
     marca(p9, "2026-10-10T12:00", 2, True)      # sáb; m1, 90 min; 2ª visita (32 dias após 08/09)
     return s, api
@@ -80,7 +80,7 @@ def test_raiox_numeros_do_mes(dados):
         assert v["reservas_atendidas_mes"] == 4          # p1 ×2, p2, p9
         assert v["no_show_pct"] == 20.0                  # 1 ÷ (4 + 1)
         assert v["clientes_novos_mes"] == 2              # p1, p2 (p9 é de setembro; p3 nunca chegou)
-        assert v["retorno_atual_pct"] == 50.0            # p1 voltou em 13 dias; p2 não
+        assert v["retorno_atual_pct"] == 50.0            # p1 voltou em 13 dias; p2 nêo
         # reservados: 90 + 90 + 120 + 90 + 2×180 + 90 = 840 mesa-minutos
         assert abs(v["ocupacao_pct"] - 840 / DISPONIVEL_OUT * 100) <= 0.06
         st, setembro = api.get("/api/raiox?mes=2026-09")
@@ -103,7 +103,7 @@ def test_cli_grava_mes_no_acompanhamento_do_painel(dados, tmp_path):
         "meses": [],
     }))
     cmd = [str(RAIZ / "reserva"), "raiox", "--dados", str(dados), "--mes", "2026-10", "--acompanhamento", str(arq)]
-    for _ in range(2):  # rodar duas vezes substitui o mês, não duplica
+    for _ in range(2):  # rodar duas vezes substitui o mês, nêo duplica
         assert subprocess.run(cmd, cwd=RAIZ, capture_output=True, timeout=30).returncode == 0
     acomp = json.loads(arq.read_text())
     assert acomp["tipo"] == "acompanhamento" and acomp["base"]["valores"]["retorno_atual_pct"] == 20

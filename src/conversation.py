@@ -173,7 +173,7 @@ class Conversation:
             if client:
                 client['nao_contatar'] = True
                 self.store.update(db, 'clientes', client)
-            return reply('Você não vai mais receber mensagens automáticas.')
+            return reply('Você nêo vai mais receber mensagens automáticas.')
         opened = next((h for h in self.store.items(db, 'humano') if h['telefone'] == tel and h['status'] == 'aberto'), None)
         if opened:
             self.relay_human(db, opened, text)
@@ -218,7 +218,7 @@ class Conversation:
                     if day < today or day > today + timedelta(days=self.config['janela_dias']) or not self.grid(db, date):
                         raise ValueError()
                 except (ValueError, APIError):
-                    return reply('Não é possível nesse dia. Qual dia deseja?')
+                    return reply('Nêo é possível nesse dia. Qual dia deseja?')
                 state['data'] = date
                 state['slots'] = self.slots(db, {'data': date, 'pessoas': state['pessoas']})[:8]
                 shifts = {h['turno'] for h in self.grid(db, date)}
@@ -236,7 +236,7 @@ class Conversation:
                     self.store.insert(db, 'reservas', r)
                     self.notify_reservation(db, r, conversation=True)
                     state['step'] = None
-                    return reply(('Aguardando aprovação da equipe: ' if r['status'] == 'pendente' else 'Reservado: ') + self.describe(r))
+                    return reply(('Aguardando aprovaçêo da equipe: ' if r['status'] == 'pendente' else 'Reservado: ') + self.describe(r))
                 shifts = {s['id']: s['nome'] for s in state['shifts']}
                 return reply('\n'.join(f"{i}) {h['inicio'][11:]} ({shifts[h['turno']]})" for i, h in enumerate(state['slots'], 1)))
             if state['step'] == 'wait':
@@ -244,7 +244,7 @@ class Conversation:
                     state['step'] = None
                     return reply('Pedido cancelado.')
                 if step != 'wait' or norm != '1':
-                    return reply('Sem horário livre. Lista de espera? 1 sim / 2 não.')
+                    return reply('Sem horário livre. Lista de espera? 1 sim / 2 nêo.')
                 state['step'] = 'shift'
                 if len(state['shifts']) == 1:
                     norm = '1'
@@ -260,7 +260,7 @@ class Conversation:
                     r = self.find(db, 'reservas', state['reservations'][int(norm)-1])
                     if r['status'] not in ('reservada', 'confirmada', 'pendente'):
                         state['step'] = None
-                        return reply('Reserva já não pode ser cancelada.')
+                        return reply('Reserva já nêo pode ser cancelada.')
                     self.cancel(db, r)
                     self.telegram('Cancelada: ' + self.describe(r))
                     state['step'] = None
@@ -301,7 +301,7 @@ class Conversation:
             state['misses'] = 0
             reservations = [r for r in self.reservation_list(db, {'cliente_id': client['id']}) if r['status'] in ('reservada', 'confirmada', 'pendente') and instant(r['inicio']) > self.now()] if client else []
             if not reservations:
-                return reply('Não encontrei reservas futuras.')
+                return reply('Nêo encontrei reservas futuras.')
             if 'cancelar' in norm and len(reservations) == 1:
                 self.cancel(db, reservations[0])
                 self.telegram('Cancelada: ' + self.describe(reservations[0]))
@@ -327,5 +327,5 @@ class Conversation:
             return reply(best)
         state['misses'] += 1
         if state['misses'] >= 2:
-            human('duas mensagens não compreendidas')
-        return reply('Não entendi. Posso chamar um atendente.')
+            human('duas mensagens nêo compreendidas')
+        return reply('Nêo entendi. Posso chamar um atendente.')

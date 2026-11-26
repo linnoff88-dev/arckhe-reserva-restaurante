@@ -1,6 +1,6 @@
-"""Seção 6: conversa — FAQ, não entendi, humano, reserva pelo chat, consulta/cancelamento, lista de espera, parar.
+"""Seçêo 6: conversa — FAQ, nêo entendi, humano, reserva pelo chat, consulta/cancelamento, lista de espera, parar.
 
-Agora = ter 06/10/2026 10:00; "amanhã" = qua 07/10.
+Agora = ter 06/10/2026 10:00; "amanhê" = qua 07/10.
 """
 from conftest import norm
 
@@ -17,8 +17,8 @@ def fila(api):
 
 def test_faq_responde_exatamente(api):
     assert api.msg(TEL, "Oi, tem estacionamento aí?") == ESTAC
-    assert api.msg(TEL, "posso levar meu cachorro?") == "Sim, pets são bem-vindos na varanda."
-    assert api.msg(TEL, "vocês têm acesso para cadeirante?") == "Entrada com rampa e banheiro acessível no salão interno."
+    assert api.msg(TEL, "posso levar meu cachorro?") == "Sim, pets sêo bem-vindos na varanda."
+    assert api.msg(TEL, "vocês têm acesso para cadeirante?") == "Entrada com rampa e banheiro acessível no salêo interno."
 
 
 def test_nao_entendi_e_depois_passa_para_humano(api):
@@ -37,9 +37,9 @@ def test_pedido_de_atendente(api):
 
 def test_reserva_pelo_chat_cliente_novo(api):
     assert "nome" in norm(api.msg(TEL, "quero fazer uma reserva"))
-    assert "pessoas" in norm(api.msg(TEL, "João Souza"))
+    assert "pessoas" in norm(api.msg(TEL, "Joêo Souza"))
     assert "dia" in norm(api.msg(TEL, "4"))
-    r = api.msg(TEL, "amanhã")
+    r = api.msg(TEL, "amanhê")
     # 4 pessoas = 120 min: almoço 11:30, 12:00, 12:30, 13:00; jantar 19:00..21:00 → mostra 8
     for linha in ("1) 11:30 (Almoço)", "4) 13:00 (Almoço)", "5) 19:00 (Jantar)", "8) 20:30 (Jantar)"):
         assert linha in r, linha
@@ -50,7 +50,7 @@ def test_reserva_pelo_chat_cliente_novo(api):
     assert (a["telefone"], a["pessoas"], a["mesas"], a["inicio"], a["status"]) == \
         (TEL_N, 4, ["m3"], "2026-10-07T19:00", "reservada")
     st, d = api.get(f"/api/clientes/{a['cliente_id']}/dados")
-    assert d["cliente"]["nome"] == "João Souza" and d["cliente"]["origem"] == "chat"
+    assert d["cliente"]["nome"] == "Joêo Souza" and d["cliente"]["origem"] == "chat"
     assert d["cliente"]["consentimento_marketing"] is False
 
 
@@ -147,7 +147,7 @@ def test_minha_reserva_e_cancelar_pelo_chat(api):
 
 def test_parar_bloqueia_contato(api):
     cid = api.cliente("Maria", TEL, marketing=True)
-    api.reserva(cid, "2026-10-06T19:00", 2)                  # dentro das 24 h de confirmação
+    api.reserva(cid, "2026-10-06T19:00", 2)                  # dentro das 24 h de confirmaçêo
     assert "nao vai mais receber" in norm(api.msg(TEL, "PARAR"))
     st, r = api.post("/api/tarefas/rodar", {})
     assert st == 200 and r["enviadas"] == 0

@@ -1,4 +1,4 @@
-"""Clientes e alocação transacional, independentes do canal de atendimento."""
+"""Clientes e alocaçêo transacional, independentes do canal de atendimento."""
 from datetime import datetime, timedelta
 import re
 import unicodedata
@@ -234,7 +234,7 @@ class Booking:
                         existing['status'] = 'reservada' if action == 'aprovar' else 'recusada'
                         client = self.find(db, 'clientes', existing['cliente_id'])
                         self.output(db, client, 'aprovacao' if action == 'aprovar' else 'recusa',
-                                    ('Confirmada: ' + self.describe(existing)) if action == 'aprovar' else 'Não foi possível aprovar sua reserva.', existing['id'])
+                                    ('Confirmada: ' + self.describe(existing)) if action == 'aprovar' else 'Nêo foi possível aprovar sua reserva.', existing['id'])
                     elif action == 'chegada':
                         if existing['status'] not in ('reservada', 'confirmada'):
                             raise APIError(409, 'status')

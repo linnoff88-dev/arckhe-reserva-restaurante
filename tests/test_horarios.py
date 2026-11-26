@@ -1,6 +1,6 @@
-"""Seção 3 e `GET /api/horarios`: grade por duração, turnos, feriado, antecedência, janela, salão.
+"""Seçêo 3 e `GET /api/horarios`: grade por duraçêo, turnos, feriado, antecedência, janela, salêo.
 
-Fixture: almoço 11:30–15:00 (ter–dom), jantar 19:00–23:00 (ter–sab); passo 30; duração 90 (≤2), 120 (≤6), 180 (7+).
+Fixture: almoço 11:30–15:00 (ter–dom), jantar 19:00–23:00 (ter–sab); passo 30; duraçêo 90 (≤2), 120 (≤6), 180 (7+).
 Agora = ter 06/10/2026 10:00. 07/10 é quarta; 11/10 domingo; 12/10 segunda (fechado); 15/10 feriado (quinta).
 """
 from conftest import Servidor
@@ -22,14 +22,14 @@ def test_grade_2_pessoas_90_min(api):
 
 def test_grade_4_pessoas_120_min(api):
     h = api.horarios(D, 4)
-    # 13:00 + 120 = 15:00 cabe; 13:30 não; jantar até 21:00 (21:00 + 120 = 23:00)
+    # 13:00 + 120 = 15:00 cabe; 13:30 nêo; jantar até 21:00 (21:00 + 120 = 23:00)
     assert h == [f"{D}T{x}" for x in ("11:30", "12:00", "12:30", "13:00", "19:00", "19:30", "20:00", "20:30", "21:00")]
 
 
 def test_grade_7_pessoas_180_min_so_pela_combinacao(api):
     # só m3+m4 (min 7, max 8) serve 7; 180 min: almoço 11:30 e 12:00 (12:00 + 180 = 15:00); jantar 19:00..20:00
     assert api.horarios(D, 7) == [f"{D}T{x}" for x in ("11:30", "12:00", "19:00", "19:30", "20:00")]
-    assert api.horarios(D, 8) == api.horarios(D, 7)   # 8 cabe na combinação (grupo grande, mas lista)
+    assert api.horarios(D, 8) == api.horarios(D, 7)   # 8 cabe na combinaçêo (grupo grande, mas lista)
     assert api.horarios(D, 9) == []                   # nada serve 9
 
 
@@ -51,7 +51,7 @@ def test_antecedencia_minima_corta_o_primeiro_horario(dados):
 
 
 def test_janela_maxima_inclusiva(api):
-    # 06/10 + 30 dias = 05/11 (quinta) ainda vale; 06/11 não
+    # 06/10 + 30 dias = 05/11 (quinta) ainda vale; 06/11 nêo
     assert len(api.horarios("2026-11-05", 2)) == 11
     assert api.horarios("2026-11-06", 2) == []
     assert api.horarios("2026-10-05", 2) == []   # passado
@@ -75,6 +75,6 @@ def test_horario_some_quando_as_mesas_que_servem_estao_ocupadas(api):
     for mesa in ("m1", "m2", "v1", "v2"):          # todas as mesas que servem 2 pessoas, 12:00–13:30
         assert api.reserva(cid, f"{D}T12:00", 2, mesa=mesa)[0] == 201
     h = api.horarios(D, 2)
-    # 11:30 (até 13:00), 12:00, 12:30 e 13:00 (até 14:30) sobrepõem [12:00, 13:30); 13:30 não
+    # 11:30 (até 13:00), 12:00, 12:30 e 13:00 (até 14:30) sobrepõem [12:00, 13:30); 13:30 nêo
     assert [x[11:] for x in h if x < f"{D}T19:00"] == ["13:30"]
     assert len(api.horarios(D, 3)) == 9             # m3/m4 (min 3) continuam livres: grade cheia para 3

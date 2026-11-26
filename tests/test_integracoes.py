@@ -91,18 +91,18 @@ def test_whatsapp_reserva_e_avisa_equipe(api_int, externo):
 
     evo(api_int, "quero reservar uma mesa")
     assert tem("nome")
-    evo(api_int, "João Souza")
+    evo(api_int, "Joêo Souza")
     assert tem("pessoas")
     evo(api_int, "2")
     assert tem("dia")
-    evo(api_int, "amanhã")
+    evo(api_int, "amanhê")
     assert tem("2) 12:00 (almoco)")
     evo(api_int, "2")
     assert tem("reservad")
     [a] = api_int.reservas("2026-10-07")
     assert (a["telefone"], a["mesas"], a["inicio"], a["status"]) == ("+" + NUM, ["m1"], "2026-10-07T12:00", "reservada")
     assert api_int.get(f"/api/clientes/{a['cliente_id']}/dados")[1]["cliente"]["origem"] == "whatsapp"
-    assert esperar(lambda: "Nova reserva: 07/10 12:00 João Souza — 2 pessoas" in textos_tg(externo))
+    assert esperar(lambda: "Nova reserva: 07/10 12:00 Joêo Souza — 2 pessoas" in textos_tg(externo))
     assert all(p["json"]["chat_id"] in (CHAT_EQUIPE, str(CHAT_EQUIPE)) for p in externo.telegram())
 
 

@@ -129,5 +129,5 @@ class Integrations:
                 if human:
                     self.conversation_dispatch('POST', f"/api/atendimento-humano/{human['id']}/responder", {'texto': text}, {})
         except APIError as error:
-            self.telegram('Não foi possível: ' + error.message)
+            self.telegram('Nêo foi possível: ' + error.message)
         return 200, {'ok': True}

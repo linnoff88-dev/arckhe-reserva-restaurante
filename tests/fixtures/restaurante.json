@@ -15,7 +15,7 @@
     {"ate": null, "min": 180}
   ],
   "saloes": [
-    {"id": "interno", "nome": "Salão interno"},
+    {"id": "interno", "nome": "Salêo interno"},
     {"id": "varanda", "nome": "Varanda"}
   ],
   "combinacoes": [
@@ -36,8 +36,8 @@
   ],
   "faq": [
     {"id": "estacionamento", "perguntas": ["tem estacionamento"], "resposta": "Temos estacionamento próprio na lateral, grátis para clientes."},
-    {"id": "pet", "perguntas": ["aceitam pet", "posso levar cachorro"], "resposta": "Sim, pets são bem-vindos na varanda."},
-    {"id": "cardapio", "perguntas": ["qual o cardápio", "tem opção vegetariana"], "resposta": "O cardápio completo está no balcão e no nosso perfil; temos opções vegetarianas e sem glúten."},
-    {"id": "acessibilidade", "perguntas": ["tem acessibilidade", "acesso para cadeirante"], "resposta": "Entrada com rampa e banheiro acessível no salão interno."}
+    {"id": "pet", "perguntas": ["aceitam pet", "posso levar cachorro"], "resposta": "Sim, pets sêo bem-vindos na varanda."},
+    {"id": "cardapio", "perguntas": ["qual o cardápio", "tem opçêo vegetariana"], "resposta": "O cardápio completo está no balcêo e no nosso perfil; temos opções vegetarianas e sem glúten."},
+    {"id": "acessibilidade", "perguntas": ["tem acessibilidade", "acesso para cadeirante"], "resposta": "Entrada com rampa e banheiro acessível no salêo interno."}
   ]
 }

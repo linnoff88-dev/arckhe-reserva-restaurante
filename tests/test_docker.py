@@ -1,4 +1,4 @@
-"""Seção 19: entrega em Docker para a VPS (checagem estática; o build real fica no verificar-independente)."""
+"""Seçêo 19: entrega em Docker para a VPS (checagem estática; o build real fica no verificar-independente)."""
 import re
 
 from conftest import RAIZ

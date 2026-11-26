@@ -1,4 +1,4 @@
-"""Persistência dos cadastros; cada operação usa sua própria conexão."""
+"""Persistência dos cadastros; cada operaçêo usa sua própria conexêo."""
 from contextlib import contextmanager
 import json
 from pathlib import Path

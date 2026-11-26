@@ -1,4 +1,4 @@
-"""HTTP JSON e autenticação central; regras de cadastros persistentes."""
+"""HTTP JSON e autenticaçêo central; regras de cadastros persistentes."""
 from datetime import datetime
 import hmac
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer

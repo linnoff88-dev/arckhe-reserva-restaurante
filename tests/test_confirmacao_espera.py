@@ -1,6 +1,6 @@
-"""Seções 7 e 8: confirmação automática (24 h), resposta 1/2, lista de espera, remarcação.
+"""Seções 7 e 8: confirmaçêo automática (24 h), resposta 1/2, lista de espera, remarcaçêo.
 
-Agora = ter 06/10/2026 10:00; 06/10 19:00 está a 9 h (pede confirmação); 07/10 12:00 a 26 h (ainda não).
+Agora = ter 06/10/2026 10:00; 06/10 19:00 está a 9 h (pede confirmaçêo); 07/10 12:00 a 26 h (ainda nêo).
 """
 from conftest import Servidor, norm
 
@@ -53,7 +53,7 @@ def test_pendente_nao_recebe_confirmacao(api):
     assert st == 201 and a["status"] == "pendente"
     assert rodar(api) == 0
     api.post(f"/api/reservas/{a['id']}/aprovar")
-    assert rodar(api) == 1                                       # aprovada → reservada → confirmação devida
+    assert rodar(api) == 1                                       # aprovada → reservada → confirmaçêo devida
 
 
 def test_remarcar_pede_confirmacao_de_novo(api):
