@@ -2,11 +2,11 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[![Reserva Restaurante](guia/assets/banner.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/)
+[![Reserva Restaurante](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-reserva-restaurante/guia/)
 
 ## 📖 User guide
 
-Full guide (landing page + step by step): **https://linnoff88-dev.github.io/arckhe-/guia/**
+Full guide (landing page + step by step): **https://linnoff88-dev.github.io/arckhe-reserva-restaurante/guia/**
 
 🎬 Video: https://www.youtube.com/watch?v=Gx2LZlqWa6M
 

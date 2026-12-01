@@ -1,25 +1,26 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reserva Restaurante — sistema de reservas de mesa con WhatsApp y equipo en Telegram</title>
 <meta name="description" content="Sistema abierto de reserva de mesa para restaurantes, listo para correr (v0.7.0, 93 de 93 pruebas): chat web y WhatsApp con Evolution, equipo en Telegram, lista de espera, base propia de clientes y Docker para el VPS. Construido por un agente con contrato y pruebas congelados.">
-<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-/guia/">
-<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-/guia/en/">
-<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-/guia/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-reserva-restaurante/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-reserva-restaurante/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-reserva-restaurante/guia/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
-    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#E2A23B; --amb2:#f0c070; --sky:#38bdf8; --pro:#cbd5e1;
+    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
+    --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
     color-scheme:dark;
   }
   body.light{
-    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#b9791d; --amb2:#a16207; --sky:#0369a1; --pro:#b45309;
+    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
     color-scheme:light;
   }
   body.light .hero .glow{opacity:.5}
@@ -50,7 +51,7 @@
   .lang a{color:var(--mut);padding:.2em .45em;border-radius:6px} .lang a.on{color:var(--amb);background:rgba(226,162,59,.12)}
   .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
   .tgl:hover{border-color:var(--amb)}
-  .btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+  .btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
   .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
   @media(max-width:760px){nav .links a.sec{display:none}}
   @media(max-width:520px){nav .wrap{gap:8px;padding:8px 14px;height:auto;flex-wrap:wrap} nav .links{gap:8px;margin-left:0;width:100%;justify-content:space-between} nav .btn{padding:.45em .7em;font-size:.82rem} .tgl{width:34px;height:34px}}
@@ -82,7 +83,7 @@
   .step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;margin-bottom:26px}
   .step>div,.card{min-width:0}
   p code,li code,td code{overflow-wrap:anywhere}
-  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#1a1206;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
   .step h3{font-size:1.12rem;margin-bottom:.3em}
   .step p{color:var(--mut);margin:.2em 0 .7em}
   .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -117,7 +118,7 @@
     <a class="sec" href="#roadmap">Roadmap</a>
     <span class="lang"><a href="../">PT</a><a href="../en/">EN</a><a class="on" href="./">ES</a></span>
     <button class="tgl" id="themeToggle" aria-label="Cambiar tema" title="Cambiar tema">🌙</button>
-    <a class="btn" href="https://github.com/linnoff88-dev/reserva-restaurante" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://github.com/linnoff88-dev/arckhe-reserva-restaurante" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></nav>
 
@@ -130,10 +131,10 @@
       <p class="lead">Reserva de mesa para un restaurante, lista para correr en tu propio entorno: chat web y WhatsApp, equipo en Telegram, lista de espera y base propia de clientes. <strong>Versión 0.7.0 implementada: 93 de 93 pruebas pasan, LIMITES OK y la verificación independiente aprobada (docker build + healthcheck). Solo falta lo tuyo: credenciales, VPS y datos reales.</strong></p>
       <div class="cta">
         <a class="btn" href="#guia">Empezar la guía</a>
-        <a class="btn ghost" href="https://github.com/linnoff88-dev/reserva-restaurante" target="_blank" rel="noopener">Ver en GitHub</a>
+        <a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-reserva-restaurante" target="_blank" rel="noopener">Ver en GitHub</a>
       </div>
     </div>
-    <figure><img src="../assets/banner-es.jpg" alt="Banner de Reserva Restaurante: reserva de mesa, WhatsApp y equipo en Telegram"></figure>
+    <figure><img src="../assets/../capa/capa.png" alt="Banner de Reserva Restaurante: reserva de mesa, WhatsApp y equipo en Telegram"></figure>
   </div>
 </header>
 
@@ -141,19 +142,19 @@
   <span class="chip">Video</span>
   <h2>Míralo en video</h2>
   <p class="sub">El proyecto explicado en pocos minutos.</p>
-  <div style="position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;border:1px solid var(--line,#272730)"><iframe src="https://www.youtube.com/embed/Gx2LZlqWa6M" title="Míralo en video" style="position:absolute;inset:0;width:100%;height:100%;border:0" loading="lazy" allowfullscreen></iframe></div>
+  <div style="position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;border:1px solid var(--line,#26263a)"><iframe src="https://www.youtube.com/embed/Gx2LZlqWa6M" title="Míralo en video" style="position:absolute;inset:0;width:100%;height:100%;border:0" loading="lazy" allowfullscreen></iframe></div>
 </div></section>
 
 
 <section id="oque"><div class="wrap">
   <span class="chip">Qué es</span>
   <h2>Un sistema listo, construido por un agente y probado por 93 pruebas</h2>
-  <p class="sub">Aquí está la aplicación funcionando y también el camino que la produjo: el contrato de lo que debe hacer, la batería de pruebas que lo demuestra y las salvaguardas que impidieron que el agente hiciera trampa. La construyeron Claude Code y Codex, con la suscripción, con el método de ejecución larga. El proyecto hermano <a href="https://linnoff88-dev.github.io/arckhe-/guia/es/" target="_blank" rel="noopener">Atende Clínica</a> se hizo exactamente así y también cerró 93 de 93 pruebas.</p>
-  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/banner-grade-es.jpg" alt="Reserva de mesa, asignación automática, confirmación, lista de espera, WhatsApp Evolution, equipo en Telegram, LGPD y Raio-X" loading="lazy" style="width:100%;display:block"></figure>
+  <p class="sub">Aquí está la aplicación funcionando y también el camino que la produjo: el contrato de lo que debe hacer, la batería de pruebas que lo demuestra y las salvaguardas que impidieron que el agente hiciera trampa. La construyeron Claude Code y Codex, con la suscripción, con el método de ejecución larga. El proyecto hermano <a href="https://linnoff88-dev.github.io/arckhe-reserva-restaurante/guia/es/" target="_blank" rel="noopener">Atende Clínica</a> se hizo exactamente así y también cerró 93 de 93 pruebas.</p>
+  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/../capa/capa.png" alt="Reserva de mesa, asignación automática, confirmación, lista de espera, WhatsApp Evolution, equipo en Telegram, LGPD y Raio-X" loading="lazy" style="width:100%;display:block"></figure>
   <div class="grid g3">
     <div class="card"><h3>🍽️ El sistema</h3><p>Salones y mesas con capacidad, turnos por día de la semana, asignación de la mesa más pequeña que sirve, confirmación "1 confirma / 2 cancela", no-show, lista de espera y grupos grandes con aprobación del equipo. Python 3 solo con biblioteca estándar y SQLite, un restaurante por instalación, con Docker para el VPS.</p></div>
     <div class="card"><h3>📦 El kit</h3><p>El código (<code>./reserva</code>, <code>src/</code>, <code>web/</code>, <code>Dockerfile</code>), la especificación de 20 secciones, las 93 pruebas de caja negra, las decisiones aplicadas, el mapa hacia Raio-X, los prompts para <code>/goal</code> y para el bucle headless, y las salvaguardas que congelaron el contrato. Un validador adversarial revisó el plan y corrigió 13 problemas antes de la construcción.</p></div>
-    <div class="card"><h3>📈 Las reglas del Raio-X de Margem</h3><p>El contacto del cliente se queda con el restaurante, no con el marketplace: el origen no acepta iFood ni Rappi, y las campañas solo llegan a quien dio su consentimiento (LGPD, la ley de privacidad de Brasil). Estas reglas son de Brasil: los términos de marketplaces como iFood y la LGPD vienen incorporados. El sistema devuelve <code>clientes_novos_mes</code> y <code>retorno_atual_pct</code> al panel del <a href="https://linnoff88-dev.github.io/arckhe-/guia/es/" target="_blank" rel="noopener">Raio-X de Margem</a>.</p></div>
+    <div class="card"><h3>📈 Las reglas del Raio-X de Margem</h3><p>El contacto del cliente se queda con el restaurante, no con el marketplace: el origen no acepta iFood ni Rappi, y las campañas solo llegan a quien dio su consentimiento (LGPD, la ley de privacidad de Brasil). Estas reglas son de Brasil: los términos de marketplaces como iFood y la LGPD vienen incorporados. El sistema devuelve <code>clientes_novos_mes</code> y <code>retorno_atual_pct</code> al panel del <a href="https://linnoff88-dev.github.io/arckhe-reserva-restaurante/guia/es/" target="_blank" rel="noopener">Raio-X de Margem</a>.</p></div>
   </div>
 </div></section>
 
@@ -199,7 +200,7 @@
   <div class="step"><div class="b">1</div><div>
     <h3>Clona y comprueba las pruebas</h3>
     <p>El repositorio trae el sistema listo y las 93 pruebas de caja negra. En tu máquina la suite entera debe pasar.</p>
-<pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/reserva-restaurante</span> && <span class="k">cd</span> reserva-restaurante
+<pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/arckhe-reserva-restaurante</span> && <span class="k">cd</span> reserva-restaurante
 <span class="k">python3</span> -m pytest -q --collect-only | tail -1   <span class="c"># 93 tests collected</span>
 <span class="k">python3</span> -m pytest -q | tail -1                  <span class="c"># 93 passed</span></pre>
   </div></div>
@@ -276,7 +277,7 @@ test_lgpd_raiox.py             3</pre></div>
 <section id="roadmap"><div class="wrap">
   <span class="chip">Roadmap</span>
   <h2>Dónde está y hacia dónde va</h2>
-  <p class="sub">Plan e implementación están listos. El sistema se construyó con el método <a href="https://linnoff88-dev.github.io/arckhe-/guia/" target="_blank" rel="noopener">execucao-longa</a> y pasó la verificación independiente, igual que <a href="https://linnoff88-dev.github.io/arckhe-/guia/es/" target="_blank" rel="noopener">Atende Clínica</a>, que también cerró 93 de 93. El próximo paso es tuyo: el piloto en un restaurante real.</p>
+  <p class="sub">Plan e implementación están listos. El sistema se construyó con el método <a href="https://linnoff88-dev.github.io/arckhe-reserva-restaurante/guia/" target="_blank" rel="noopener">execucao-longa</a> y pasó la verificación independiente, igual que <a href="https://linnoff88-dev.github.io/arckhe-reserva-restaurante/guia/es/" target="_blank" rel="noopener">Atende Clínica</a>, que también cerró 93 de 93. El próximo paso es tuyo: el piloto en un restaurante real.</p>
   <div class="phase"><div class="tag">Plan ✅</div><div class="d"><strong>Especificación, pruebas y salvaguardas validadas</strong><span>Contrato de 20 secciones, 93 pruebas de aceptación, decisiones propuestas, mapa hacia Raio-X y validación adversarial concluida el 05/10/2026.</span></div></div>
   <div class="phase"><div class="tag">Construcción ✅</div><div class="d"><strong>v0.7.0 construida y verificada</strong><span>Agente en ejecución larga hasta <code>93 passed</code> y <code>LIMITES OK</code>; verificación independiente aprobada (restaurante nunca visto, <code>docker build</code> y healthcheck del contenedor); chat y página del equipo validados en el navegador local.</span></div></div>
   <div class="phase"><div class="tag">Piloto</div><div class="d"><strong>En un restaurante real, contigo</strong><span>Configurar salones, mesas, turnos y preguntas frecuentes verdaderos, conectar Evolution y Telegram con tus credenciales, publicar en tu VPS y seguir clientes nuevos y retorno en el Panel de Recuperación de Raio-X. Ningún despliegue ni servicio real se ejecutó durante la construcción.</span></div></div>
@@ -286,7 +287,7 @@ test_lgpd_raiox.py             3</pre></div>
   <div class="wrap">
     <div class="pill">Python 3 · biblioteca estándar</div><div class="pill">SQLite</div><div class="pill">Docker</div><div class="pill">Evolution API</div><div class="pill">Telegram</div>
     <p style="margin-top:18px">Reserva Restaurante · sistema abierto · v0.7.0 ·
-      <a href="https://github.com/linnoff88-dev/reserva-restaurante">linnoff88-dev/reserva-restaurante</a> ·
+      <a href="https://github.com/linnoff88-dev/arckhe-reserva-restaurante">linnoff88-dev/reserva-restaurante</a> ·
       <a href="https://ARCKHÉ AI">ARCKHÉ AI</a></p>
   </div>
 </footer>
